@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Letícia Paiva</title>
+<meta name="description" content="Dra. Letícia Paiva, cirurgiã-dentista especialista em harmonização facial. Fortaleza e São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DRA. LETÍCIA PAIVA — ONE PAGE
+   Conceito: página editorial e silenciosa. Fundo bege predominante, foto
+   ampla no Hero, títulos finos em Cormorant e texto corrido em Montserrat.
+   Terracota só em detalhes; verde apenas nos botões de WhatsApp.
+   ========================================================================== */
+:root {
+  /* Paleta (briefing) */
+  --bege: #E9D6C5;
+  --terracota: #A47767;
+  --offwhite: #F7F3EF;
+  --marrom: #51413B;
+  --wa: #25D366;
+  /* Derivadas */
+  --terra-card: #8A5E4E;             /* terracota da logo, para os retângulos de depoimento */
+  --terra-texto: #7C5446;            /* terracota mais escuro, para texto pequeno sobre bege */
+  --linha: rgba(81, 65, 59, .2);
+  --bege-fundo-foto: #DCC7B5;        /* placeholder das fotos */
+
+  /* Tipografia */
+  --f-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --header-h: 64px;
+  --medida: 1120px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bege);
+  color: var(--marrom);
+  font-family: var(--f-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-block: 0;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; }
+
+/* Faixa que cobre a área do sistema acima do header fixo */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 60; background: var(--bege);
+}
+
+/* Container com gutter seguro */
+.wrap {
+  width: 100%; max-width: var(--medida); margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Tipografia de seção */
+.eyebrow {
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  font-weight: 500; color: var(--terra-texto); max-width: 100%; min-width: 0; text-wrap: balance;
+}
+.titulo {
+  font-family: var(--f-titulo); font-weight: 300; text-transform: uppercase;
+  letter-spacing: .08em; line-height: 1.02; color: var(--terracota);
+  font-size: clamp(2.1rem, 8.2vw, 4.25rem); text-wrap: balance; max-width: 100%; min-width: 0;
+  overflow-wrap: anywhere;
+}
+.secao { padding-block: clamp(72px, 11vw, 140px); scroll-margin-top: var(--header-h); }
+.secao--clara { background: var(--offwhite); }
+.secao__cab { display: grid; gap: 14px; justify-items: center; text-align: center; }
+
+/* ==========================================================================
+   BOTÃO WHATSAPP (componente reutilizável: <a class="btn-wa" data-wa>)
+   ========================================================================== */
+.btn-wa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--wa); color: #fff; text-decoration: none;
+  font-family: var(--f-texto); font-weight: 600; font-size: .86rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  padding: 17px 30px; border-radius: 999px;
+  box-shadow: 0 10px 24px -12px rgba(37, 211, 102, .8);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-wa svg { width: 24px; height: 24px; flex: none; fill: #fff; }
+.btn-wa:hover { transform: translateY(-2px); filter: brightness(1.03); box-shadow: 0 14px 28px -12px rgba(37, 211, 102, .9); }
+.btn-wa:active { transform: translateY(0); }
+
+/* ==========================================================================
+   HEADER / MENU
+   ========================================================================== */
+.header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  height: var(--header-h); background: var(--bege);
+  border-bottom: 1px solid var(--linha);
+}
+.header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header__logo { display: block; height: 40px; width: auto; }
+.nav { display: none; }
+.nav a {
+  text-decoration: none; font-size: .74rem; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; padding: 8px 0;
+  border-bottom: 1px solid transparent; transition: border-color .2s ease, color .2s ease;
+}
+.nav a:hover { border-color: var(--terracota); color: var(--terra-texto); }
+
+.menu-btn {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  width: 44px; height: 44px; display: grid; place-content: center; gap: 6px; margin-right: -10px;
+}
+.menu-btn span { display: block; width: 24px; height: 1.5px; background: var(--marrom); transition: transform .25s ease, opacity .2s ease; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.nav--mobile {
+  position: absolute; top: 100%; left: 0; right: 0; background: var(--bege);
+  padding: 8px max(20px, env(safe-area-inset-right, 0px)) 22px max(20px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--linha); display: grid;
+}
+.nav--mobile[hidden] { display: none; }
+.nav--mobile a { padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: .8rem; }
+.nav--mobile a:last-child { border-bottom: 0; }
+
+/* =====================================================================
+   1. HERO  (celular: foto no topo com o nome sobre ela, texto e botão abaixo;
+   desktop: texto à esquerda, foto menor à direita)
+   ===================================================================== */
+.hero { --h1: clamp(2.7rem, 12.5vw, 4.4rem); display: grid; background: var(--bege); padding-top: 24px; }
+.hero__midia { position: relative; width: min(84%, 340px); aspect-ratio: 2 / 3; margin-inline: auto; background: var(--marrom); }
+.hero__midia::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(to top, rgba(30, 20, 16, .55), rgba(30, 20, 16, 0)); pointer-events: none; }
+.hero__foto { width: 100%; height: 100%; object-fit: cover; }
+.hero__conteudo { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; }
+.hero h1 {
+  width: 100%; font-family: var(--f-titulo); font-weight: 300; text-transform: uppercase; color: #fff;
+  font-size: var(--h1); line-height: .96; letter-spacing: .16em; padding: 0 0 28px .16em;
+  margin-top: calc(var(--h1) * -1.92 - 28px); text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+.hero__resto {
+  display: grid; justify-items: center; gap: 22px;
+  padding: 24px max(24px, env(safe-area-inset-right, 0px)) 56px max(24px, env(safe-area-inset-left, 0px));
+}
+.hero__texto { font-size: .98rem; line-height: 1.55; max-width: 32ch; }
+.hero__cidades {
+  display: flex; align-items: center; gap: 18px; font-size: .72rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--terra-texto);
+}
+.hero__cidades span + span { border-left: 1px solid var(--terracota); padding-left: 18px; }
+
+@media (min-width: 900px) {
+  .hero { --lado: max(40px, calc((100vw - var(--medida)) / 2 + 20px)); grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; padding-block: 40px 64px; }
+  .hero__midia { grid-column: 2; grid-row: 1; width: min(100%, 400px); justify-self: center; margin: 0 var(--lado) 0 0; }
+  .hero__midia::after { display: none; }
+  .hero__conteudo { grid-column: 1; grid-row: 1; justify-items: start; text-align: left; padding-left: var(--lado); padding-right: 40px; }
+  .hero h1 { color: var(--marrom); text-shadow: none; margin-top: 0; padding: 0 0 28px; font-size: clamp(4.2rem, 7vw, 6.6rem); }
+  .hero__resto { justify-items: start; padding: 0; gap: 26px; }
+  .hero__texto { font-size: 1.05rem; max-width: 34ch; }
+}
+
+/* ==========================================================================
+   2. PROCEDIMENTOS
+   ========================================================================== */
+.proc .secao__cab { margin-bottom: clamp(40px, 6vw, 72px); }
+.proc__lista { max-width: 760px; margin-inline: auto; border-top: 1px solid var(--linha); }
+.proc__item {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 16px; align-items: start;
+  padding: 30px 4px; border-bottom: 1px solid var(--linha);
+}
+.proc__num { font-size: .8rem; font-weight: 600; letter-spacing: .12em; color: var(--terra-texto); padding-top: 4px; white-space: nowrap; }
+.proc__item h3 { font-family: var(--f-texto); font-size: 1rem; font-weight: 600; letter-spacing: .01em; margin-bottom: 6px; }
+.proc__item p { font-size: .95rem; color: rgba(81, 65, 59, .86); max-width: 46ch; }
+.proc__outros { text-align: center; margin-top: 30px; font-size: .85rem; letter-spacing: .08em; color: var(--terra-texto); }
+@media (min-width: 700px) {
+  .proc__item { grid-template-columns: 110px minmax(0, 1fr); padding: 40px 8px; }
+  .proc__item h3 { font-size: 1.1rem; }
+  .proc__item p { font-size: 1rem; }
+}
+
+/* ==========================================================================
+   3. ANTES x DEPOIS
+   Galeria de montagens (antes e depois já combinados em uma só imagem), sem moldura visível.
+   Todas ocupam o mesmo espaço 4:5 (o formato da montagem de referência) e cada imagem é
+   reduzida para caber inteira nele, mantendo a proporção original: nada é cortado nem distorcido.
+   Para trocar ou acrescentar: copie um item da lista e aponte o img para o novo arquivo
+   (com width/height reais).
+   ========================================================================== */
+.ba__apoio {
+  font-family: var(--f-texto); font-style: normal; font-weight: 400;
+  font-size: clamp(.98rem, 2.6vw, 1.1rem); line-height: 1.6; max-width: 36ch; color: var(--marrom);
+}
+.titulo em { font-style: italic; text-transform: none; letter-spacing: .02em; font-weight: 400; }
+.ba__grade {
+  --ba-gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(44px, 7vw, 80px);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ba-gap);
+}
+.ba__item {
+  flex: 0 0 100%; min-width: 0; margin: 0; aspect-ratio: 4 / 5;
+  container-type: size; display: grid; place-items: center;
+}
+.ba__item img { display: block; width: auto; height: auto; max-width: 100cqw; max-height: 100cqh; border-radius: 12px; }
+.ba__aviso { margin-top: clamp(36px, 5vw, 56px); text-align: center; font-size: .78rem; letter-spacing: .04em; color: rgba(81, 65, 59, .75); }
+@media (min-width: 640px) { .ba__item { flex-basis: calc((100% - var(--ba-gap)) / 2); } }
+@media (min-width: 960px) { .ba__item { flex-basis: calc((100% - 2 * var(--ba-gap)) / 3); } }
+
+/* ==========================================================================
+   4. FRASE DE DESTAQUE + FOTO
+   ========================================================================== */
+.frase { display: grid; background: var(--terracota); }
+.frase__texto {
+  display: grid; align-content: center; justify-items: start; gap: 0; color: var(--offwhite);
+  padding: clamp(56px, 9vw, 110px) max(24px, env(safe-area-inset-right, 0px)) clamp(56px, 9vw, 110px) max(24px, env(safe-area-inset-left, 0px));
+}
+.frase blockquote { margin: 0; font-family: var(--f-titulo); font-style: normal; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.16; max-width: 20ch; text-wrap: balance; }
+.frase__midia { position: relative; width: 100%; aspect-ratio: 5 / 6; max-height: 560px; overflow: hidden; background: var(--bege-fundo-foto); }
+.frase__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 58%; }
+@media (min-width: 900px) {
+  .frase { grid-template-columns: 1fr 1fr; }
+  .frase__midia { aspect-ratio: auto; max-height: none; min-height: 700px; }
+  .frase__foto { object-position: 40% 50%; }
+  .frase__texto { padding-left: max(48px, calc((100vw - var(--medida)) / 2 + 20px)); padding-right: 56px; }
+}
+
+/* ==========================================================================
+   5. DÚVIDAS COMUNS
+   ========================================================================== */
+.duv__lista { max-width: 680px; margin: clamp(40px, 6vw, 64px) auto 0; border: 1px solid var(--linha); background: var(--bege); }
+.duv__item { border-bottom: 1px solid var(--linha); }
+.duv__item:last-child { border-bottom: 0; }
+.duv__item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 26px 24px; font-size: 1rem; font-weight: 600; transition: background .2s ease;
+}
+.duv__item summary::-webkit-details-marker { display: none; }
+.duv__item summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-top: -4px;
+  border-right: 1.5px solid var(--terra-texto); border-bottom: 1.5px solid var(--terra-texto);
+  transform: rotate(45deg); transition: transform .25s ease, margin .25s ease;
+}
+.duv__item[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.duv__item summary:hover { background: rgba(247, 243, 239, .5); }
+.duv__item summary:focus-visible { outline-offset: -3px; }
+.duv__resp { padding: 0 24px 28px; font-size: .95rem; color: rgba(81, 65, 59, .9); max-width: 52ch; }
+@media (min-width: 700px) { .duv__item summary { padding: 30px 40px; font-size: 1.05rem; } .duv__resp { padding: 0 40px 34px; } }
+
+/* ==========================================================================
+   6. DEPOIMENTOS  (última seção) + botão de WhatsApp + rodapé
+   Para inserir depoimentos reais: troque o texto de cada .dep__card.
+   ========================================================================== */
+.dep__carrossel { margin-top: clamp(40px, 6vw, 64px); }
+.dep__pista {
+  display: flex; align-items: stretch; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 2px 0 6px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+}
+.dep__pista::-webkit-scrollbar { display: none; }
+.dep__pista:focus-visible { outline-offset: 6px; }
+.dep__card {
+  flex: 0 0 min(86%, 380px); scroll-snap-align: start; min-width: 0;
+  background: var(--terra-card); color: var(--offwhite);
+  border-radius: 28px; padding: 36px 30px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.dep__texto { font-family: var(--f-texto); font-style: normal; font-weight: 400; font-size: .98rem; line-height: 1.75; }
+.dep__apoio {
+  text-align: center; max-width: 38ch;
+  font-family: var(--f-texto); font-size: clamp(.98rem, 2.6vw, 1.1rem); line-height: 1.6; color: var(--marrom);
+}
+.dep__nav { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+.dep__seta {
+  appearance: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--terracota); background: transparent; color: var(--marrom);
+  display: grid; place-items: center; transition: background .2s ease, color .2s ease, opacity .2s ease;
+}
+.dep__seta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dep__seta:hover:not(:disabled) { background: var(--terracota); color: var(--offwhite); }
+.dep__seta:disabled { opacity: .35; cursor: default; }
+@media (min-width: 900px) { .dep__card { flex-basis: calc((100% - 48px) / 3); } }
+.dep__cta { display: grid; justify-items: center; margin-top: clamp(44px, 6vw, 64px); }
+
+.rodape { border-top: 1px solid var(--linha); padding-block: 56px 48px; }
+.rodape .wrap { display: grid; gap: 30px; justify-items: center; text-align: center; }
+.rodape__logo { width: min(260px, 70vw); height: auto; }
+.rodape__info { display: grid; gap: 6px; font-size: .86rem; color: rgba(81, 65, 59, .9); }
+.rodape__info span { color: rgba(81, 65, 59, .6); }
+.rodape__fim { font-size: .72rem; letter-spacing: .08em; color: rgba(81, 65, 59, .65); padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+<style>
+  /* Reset mínimo (necessário fora do Artifact) */
+  html { color-scheme: light; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- =====================================================================
+     HEADER
+     ===================================================================== -->
+<header class="header">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Início"><img class="header__logo" src="img/monograma.png" alt="Monograma LP, Letícia Paiva" width="226" height="231"></a>
+    <nav class="nav nav--desktop" id="nav-desktop" aria-label="Seções">
+      <a href="#procedimentos">Procedimentos</a>
+      <a href="#antes-depois">Antes x Depois</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="nav nav--mobile" id="nav-mobile" aria-label="Seções" hidden>
+    <a href="#procedimentos">Procedimentos</a>
+    <a href="#antes-depois">Antes x Depois</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#depoimentos">Depoimentos</a>
+  </nav>
+</header>
+
+<main>
+<!-- =====================================================================
+     1. HERO
+     ===================================================================== -->
+<section class="hero" id="inicio">
+  <div class="hero__midia">
+    <img class="hero__foto"
+         src="img/hero-1000.jpg"
+         srcset="img/hero-640.jpg 640w, img/hero-1000.jpg 1000w"
+         sizes="(min-width: 900px) 400px, 340px"
+         alt="Dra. Letícia Paiva" width="1000" height="1499" fetchpriority="high">
+  </div>
+  <div class="hero__conteudo">
+    <h1>Letícia<br>Paiva</h1>
+    <div class="hero__resto">
+      <p class="hero__texto">Seja bem-vindo(a).<br>Aqui a sua beleza é tratada com naturalidade, técnica e exclusividade.</p>
+      <p class="hero__cidades"><span>Fortaleza</span><span>São Paulo</span></p>
+      <!-- WHATSAPP 1 de 2 -->
+      <a class="btn-wa" data-wa href="https://wa.me/5585999244008?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Let%C3%ADcia%20Paiva." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span>Agende sua consulta</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     2. PROCEDIMENTOS
+     ===================================================================== -->
+<section class="secao proc" id="procedimentos">
+  <div class="wrap">
+    <div class="secao__cab">
+      <p class="eyebrow">Especialista em harmonização facial</p>
+      <h2 class="titulo">Procedimentos</h2>
+    </div>
+    <ul class="proc__lista">
+      <li class="proc__item">
+        <span class="proc__num">( 01 )</span>
+        <div><h3>Preenchimento com Ácido Hialurônico</h3><p>Volume, contorno e sustentação com naturalidade.</p></div>
+      </li>
+      <li class="proc__item">
+        <span class="proc__num">( 02 )</span>
+        <div><h3>Bioestimuladores de Colágeno</h3><p>Pele mais firme e jovem de dentro para fora.</p></div>
+      </li>
+      <li class="proc__item">
+        <span class="proc__num">( 03 )</span>
+        <div><h3>Toxina Botulínica</h3><p>Expressão leve, rugas suavizadas e prevenção do envelhecimento</p></div>
+      </li>
+    </ul>
+    <p class="proc__outros">(outros)</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     3. ANTES x DEPOIS  (nova seção, logo após Procedimentos)
+     ===================================================================== -->
+<section class="secao secao--clara" id="antes-depois">
+  <div class="wrap">
+    <div class="secao__cab">
+      <h2 class="titulo">Antes <em>x</em> Depois</h2>
+      <p class="ba__apoio">Resultados que respeitam os traços e a naturalidade do seu rosto.</p>
+    </div>
+
+    <ul class="ba__grade" aria-label="Galeria de antes e depois">
+      <li class="ba__item"><img src="img/ba-1.jpg" alt="Resultado de harmonização facial, antes e depois (1 de 7)" width="1000" height="1000" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-2.jpg" alt="Resultado de harmonização facial, antes e depois (2 de 7)" width="1000" height="1030" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-3.jpg" alt="Resultado de harmonização facial, antes e depois (3 de 7)" width="1000" height="1250" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-4.jpg" alt="Resultado de harmonização facial, antes e depois (4 de 7)" width="1000" height="1008" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-5.jpg" alt="Resultado de harmonização facial, antes e depois (5 de 7)" width="736" height="1309" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-6.jpg" alt="Resultado de harmonização facial, antes e depois (6 de 7)" width="900" height="1600" loading="lazy" decoding="async"></li>
+      <li class="ba__item"><img src="img/ba-7.jpg" alt="Resultado de harmonização facial, antes e depois (7 de 7)" width="900" height="1600" loading="lazy" decoding="async"></li>
+    </ul>
+    <p class="ba__aviso">Os resultados variam de pessoa para pessoa.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4. FRASE DE DESTAQUE + FOTO DA CONSULTA
+     ===================================================================== -->
+<section class="frase" aria-label="Frase de destaque">
+  <div class="frase__texto">
+    <blockquote>“A beleza que você procura é o reflexo da autoestima que você merece.”</blockquote>
+  </div>
+  <div class="frase__midia">
+    <img class="frase__foto" src="img/consulta-1000.jpg" srcset="img/consulta-640.jpg 640w, img/consulta-1000.jpg 1000w" sizes="(min-width: 900px) 50vw, 100vw" alt="Dra. Letícia em atendimento, com a simulação de contorno labial na tela do notebook" width="1000" height="1235" loading="lazy">
+  </div>
+</section>
+
+<!-- =====================================================================
+     5. DÚVIDAS COMUNS
+     ===================================================================== -->
+<section class="secao secao--clara" id="duvidas">
+  <div class="wrap">
+    <div class="secao__cab"><h2 class="titulo">Dúvidas<br>Comuns</h2></div>
+    <div class="duv__lista">
+      <details class="duv__item" name="duvida" open><summary>O resultado fica natural?</summary><p class="duv__resp">Sim. O objetivo é realçar sua beleza, sem exageros.</p></details>
+      <details class="duv__item" name="duvida"><summary>Quando vejo o resultado?</summary><p class="duv__resp">Alguns resultados são imediatos e outros aparecem de forma gradual.</p></details>
+      <details class="duv__item" name="duvida"><summary>Dói?</summary><p class="duv__resp">O procedimento é realizado com anestesia, garantindo conforto durante a aplicação.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. DEPOIMENTOS (última seção) + WHATSAPP 2 de 2
+     Depoimentos em texto, sem nome e sem estrelas.
+     Conferir autorização das pacientes e as regras de publicidade do CFO/CRO.
+     ===================================================================== -->
+<section class="secao" id="depoimentos">
+  <div class="wrap">
+    <div class="secao__cab">
+      <h2 class="titulo">Depoimentos</h2>
+      <p class="dep__apoio">Histórias reais de quem confia no meu trabalho e compartilha sua experiência.</p>
+    </div>
+    <div class="dep__carrossel">
+      <!-- Para trocar ou acrescentar depoimentos: copie um <article class="dep__card"> e edite o texto (sem nome e sem estrelas). -->
+      <div class="dep__pista" id="dep-pista" tabindex="0" role="region" aria-label="Depoimentos de pacientes">
+        <article class="dep__card"><p class="dep__texto">Nem eu sabia que precisava tanto de uma boca nova, até me olhar no espelho com essa perfeição que vc conseguiu fazer! Tô apaixonada! E o queixo só trouxe ainda mais harmonia e jovialidade. Obrigada!!!</p></article>
+        <article class="dep__card"><p class="dep__texto">Excelente profissional, resolveu todas as minhas queixas! Extremamente delicada e profissional, sai do consultório com a autoestima muito melhor! Muito obrigada Dra.</p></article>
+        <article class="dep__card"><p class="dep__texto">Leee, não consigo explicar o quanto eu amei o resultado!! Ficou muito melhor do que eu poderia ter imaginado! Você foi realmente a resposta para todas as inseguranças que eu tinha viu? Obrigada por me fazer amar cada detalhe e por todo o cuidado e preocupação</p></article>
+        <article class="dep__card"><p class="dep__texto">Oii amg! Tá perfeita. Do jeito que eu queria!! Tá desinchando e tá ficando ainda mais linda, bem natural! Muito obrigada, tô amandooo</p></article>
+        <article class="dep__card"><p class="dep__texto">A clínica é incrível! A Dra Letícia Paiva é simplesmente excepcional, unindo profissionalismo, cuidado e um atendimento humanizado que faz toda a diferença. Seu trabalho é impecável, o resultado é natural e você se sente ainda melhor. Recomendo de olhos fechados para quem busca qualidade, segurança e um cuidado completo.</p></article>
+      </div>
+      <div class="dep__nav">
+        <button class="dep__seta" id="dep-ant" type="button" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="dep__seta" id="dep-prox" type="button" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="dep__cta">
+      <!-- WHATSAPP 2 de 2 -->
+      <a class="btn-wa" data-wa href="https://wa.me/5585999244008?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Let%C3%ADcia%20Paiva." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span>Agende sua consulta</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- =====================================================================
+     RODAPÉ — inserir endereço e redes sociais
+     ===================================================================== -->
+<footer class="rodape">
+  <div class="wrap">
+    <img class="rodape__logo" src="img/logo.png" alt="Letícia Paiva, cirurgiã-dentista, CROSP 180623" width="803" height="439" loading="lazy">
+    <div class="rodape__info">
+      <p><span>Endereço:</span> [inserir endereço]</p>
+      <p><span>WhatsApp:</span> (85) 99924-4008</p>
+      <p><span>Instagram:</span> <a href="https://www.instagram.com/leticiapaiva/" target="_blank" rel="noopener">@leticiapaiva</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ----------------------------------------------------------------------
+     CONFIGURAÇÃO — número de WhatsApp (DDI + DDD + número, só dígitos).
+     Todos os botões [data-wa] usam este número e a mensagem abaixo.
+     ---------------------------------------------------------------------- */
+  const WHATSAPP_NUMBER = "5585999244008";
+  const WHATSAPP_MENSAGEM = "Olá! Gostaria de agendar uma avaliação com a Dra. Letícia Paiva.";
+
+  const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM);
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = waUrl; });
+
+  /* Menu mobile */
+  const btn = document.getElementById("menu-btn");
+  const nav = document.getElementById("nav-mobile");
+  const mq = window.matchMedia("(min-width: 900px)");
+  function fechar() { nav.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menu"); }
+  function alternar() {
+    const abrir = nav.hidden;
+    nav.hidden = !abrir;
+    btn.setAttribute("aria-expanded", String(abrir));
+    btn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+  }
+  btn.addEventListener("click", alternar);
+  nav.addEventListener("click", e => { if (e.target.closest("a")) fechar(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+  /* Carrossel de depoimentos */
+  const pista = document.getElementById("dep-pista");
+  const ant = document.getElementById("dep-ant");
+  const prox = document.getElementById("dep-prox");
+  function passo() {
+    const c = pista.querySelector(".dep__card");
+    return c ? c.getBoundingClientRect().width + 24 : 300;
+  }
+  function atualizarSetas() {
+    const max = pista.scrollWidth - pista.clientWidth - 2;
+    ant.disabled = pista.scrollLeft <= 2;
+    prox.disabled = pista.scrollLeft >= max;
+  }
+  ant.addEventListener("click", () => pista.scrollBy({ left: -passo(), behavior: "smooth" }));
+  prox.addEventListener("click", () => pista.scrollBy({ left: passo(), behavior: "smooth" }));
+  pista.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); prox.click(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); ant.click(); }
+  });
+  pista.addEventListener("scroll", atualizarSetas, { passive: true });
+  window.addEventListener("resize", atualizarSetas);
+  atualizarSetas();
+
+  /* Desktop: mostra o menu horizontal e esconde o botão */
+  const navDesk = document.getElementById("nav-desktop");
+  function ajustar() {
+    if (mq.matches) { navDesk.style.display = "flex"; navDesk.style.gap = "36px"; btn.style.display = "none"; fechar(); }
+    else { navDesk.style.display = "none"; btn.style.display = "grid"; }
+  }
+  mq.addEventListener("change", ajustar); ajustar();
+</script>
+</body>
+</html>
